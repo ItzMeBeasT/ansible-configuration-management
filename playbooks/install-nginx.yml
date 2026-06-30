@@ -6,15 +6,24 @@
   tasks:
     - name: Install Nginx
       dnf:
-        name: "{{ web_package }}"
+        name: nginx
         state: present
 
-    - name: Start Nginx
+    - name: Start and enable Nginx
       service:
         name: nginx
         state: started
+        enabled: yes
 
-    - name: Enable Nginx
+    - name: Deploy custom index.html
+      copy:
+        src: ../files/index.html
+        dest: /usr/share/nginx/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Restart Nginx
       service:
         name: nginx
-        enabled: yes
+        state: restarted
