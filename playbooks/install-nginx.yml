@@ -1,0 +1,20 @@
+---
+- name: Install and Configure Nginx
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Install Nginx
+      dnf:
+        name: "{{ web_package }}"
+        state: present
+
+    - name: Start Nginx
+      service:
+        name: nginx
+        state: started
+
+    - name: Enable Nginx
+      service:
+        name: nginx
+        enabled: yes
