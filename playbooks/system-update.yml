@@ -1,0 +1,10 @@
+---
+- name: Update System
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Update all packages
+      dnf:
+        name: "*"
+        state: latest
